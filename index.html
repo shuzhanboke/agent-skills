@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent Skills · 技能目录</title>
+    <meta name="description" content="按类型分组整理的 AI 编程助手 skill 目录：Apifox、AI CLI、记忆管理、Office 文档与系统工具。" />
+    <style>
+      :root {
+        --bg: #0b0d12;
+        --surface: #12151d;
+        --surface-2: #171b25;
+        --hairline: #232838;
+        --fg: #eef1f8;
+        --muted: #8b93a7;
+        --accent: #7c5cff;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        line-height: 1.6;
+      }
+      a { color: inherit; text-decoration: none; }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+      /* ── 报头 ── */
+      header {
+        padding: 88px 0 56px;
+        border-bottom: 1px solid var(--hairline);
+        background: radial-gradient(900px 380px at 15% -10%, rgba(124, 92, 255, 0.16), transparent 70%);
+      }
+      .kicker {
+        display: flex; align-items: center; gap: 14px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
+      }
+      .kicker .rule { flex: 1; height: 1px; background: var(--hairline); }
+      h1 {
+        margin: 28px 0 16px; font-size: clamp(40px, 8vw, 76px); line-height: 1.05;
+        letter-spacing: -0.04em; font-weight: 750;
+      }
+      h1 em { font-style: normal; color: var(--accent); }
+      .lede { max-width: 680px; color: var(--muted); font-size: 17px; }
+      .stats { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 40px; }
+      .stat b { display: block; font-size: 32px; letter-spacing: -0.03em; }
+      .stat span { font-size: 12px; color: var(--muted); font-family: ui-monospace, monospace; text-transform: uppercase; letter-spacing: .1em; }
+
+      /* ── 工具条 ── */
+      .toolbar { position: sticky; top: 0; z-index: 5; background: rgba(11, 13, 18, .88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--hairline); }
+      .toolbar-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 24px; max-width: 1100px; margin: 0 auto; }
+      .chip {
+        border: 1px solid var(--hairline); background: transparent; color: var(--muted);
+        padding: 6px 13px; border-radius: 999px; font-size: 13px; cursor: pointer; transition: .18s;
+      }
+      .chip:hover { color: var(--fg); border-color: #3a4159; }
+      .chip.active { color: var(--fg); background: var(--surface-2); border-color: var(--accent); }
+      .search {
+        margin-left: auto; flex: 1 1 220px; max-width: 300px; min-width: 160px;
+        background: var(--surface); border: 1px solid var(--hairline); border-radius: 9px;
+        padding: 8px 12px; color: var(--fg); font-size: 13px; outline: none;
+      }
+      .search:focus { border-color: var(--accent); }
+
+      /* ── 分组 ── */
+      main { padding: 56px 0 100px; }
+      .group { margin-bottom: 72px; scroll-margin-top: 90px; }
+      .group-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; }
+      .group-num { font-family: ui-monospace, monospace; font-size: 12px; color: var(--group-accent, var(--accent)); }
+      .group-head h2 { margin: 0; font-size: 27px; letter-spacing: -0.02em; }
+      .group-head .sub { color: var(--muted); font-size: 13px; }
+      .group-head .count { margin-left: auto; font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+      .card {
+        background: var(--surface); border: 1px solid var(--hairline); border-radius: 13px;
+        padding: 20px 20px 18px; transition: .2s; position: relative; overflow: hidden;
+      }
+      .card::before {
+        content: ''; position: absolute; inset: 0 auto 0 0; width: 3px;
+        background: var(--group-accent, var(--accent)); opacity: 0; transition: .2s;
+      }
+      .card:hover { transform: translateY(-2px); border-color: var(--group-accent, var(--accent)); background: var(--surface-2); }
+      .card:hover::before { opacity: 1; }
+      .card h3 { margin: 0 0 9px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; color: var(--group-accent, var(--accent)); }
+      .card p { margin: 0; color: #b9c0d0; font-size: 13.5px; }
+      .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+      .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--hairline); border-radius: 5px; padding: 2px 7px; }
+      .empty { color: var(--muted); padding: 30px 0; text-align: center; }
+
+      footer { border-top: 1px solid var(--hairline); padding: 28px 0 46px; color: var(--muted); font-size: 13px; }
+      footer a { color: var(--accent); }
+      @media (max-width: 640px) {
+        header { padding: 56px 0 40px; }
+        .search { margin-left: 0; max-width: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="kicker"><span>Skill Catalog</span><span class="rule"></span><span id="updated"></span></div>
+        <h1>把能力，<em>沉淀成 skill</em></h1>
+        <p class="lede">编程过程中可用到的全部 skill，按类型分组整理。每个 skill 是一份可复用的任务指令，在合适的场景被自动加载，让 agent 用统一、可靠的方式做事。</p>
+        <div class="stats">
+          <div class="stat"><b id="stat-skills">—</b><span>Skills</span></div>
+          <div class="stat"><b id="stat-groups">—</b><span>类别</span></div>
+          <div class="stat"><b>DSH</b><span>来源</span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="toolbar-inner" id="filters"></div>
+    </div>
+
+    <main class="wrap" id="main"></main>
+
+    <footer>
+      <div class="wrap">
+        数据源：<code>data/skills.js</code> · 镜像：<code>personal-blog/lib/skills.ts</code> ·
+        <a href="https://github.com/shuzhanboke/agent-skills">GitHub 仓库</a>
+      </div>
+    </footer>
+
+    <script src="data/skills.js"></script>
+    <script>
+      const data = window.SKILLS_DATA
+      const groups = data.categories
+      const total = groups.reduce((n, g) => n + g.skills.length, 0)
+      document.getElementById('updated').textContent = '更新于 ' + data.updated
+      document.getElementById('stat-skills').textContent = total
+      document.getElementById('stat-groups').textContent = groups.length
+
+      const filters = document.getElementById('filters')
+      let active = 'all'
+      let query = ''
+
+      const allChip = document.createElement('button')
+      allChip.className = 'chip active'
+      allChip.textContent = '全部 ' + total
+      allChip.onclick = () => setFilter('all')
+      filters.appendChild(allChip)
+      groups.forEach((g) => {
+        const chip = document.createElement('button')
+        chip.className = 'chip'
+        chip.textContent = g.name + ' ' + g.skills.length
+        chip.onclick = () => setFilter(g.id)
+        chip.dataset.group = g.id
+        filters.appendChild(chip)
+      })
+      const search = document.createElement('input')
+      search.className = 'search'
+      search.type = 'search'
+      search.placeholder = '搜索 skill 名称、用途或关键词…'
+      search.oninput = (e) => { query = e.target.value.trim().toLowerCase(); render() }
+      filters.appendChild(search)
+
+      function setFilter(id) {
+        active = id
+        filters.querySelectorAll('.chip').forEach((c) => c.classList.toggle('active', c === allChip ? id === 'all' : c.dataset.group === id))
+        render()
+      }
+
+      function match(skill) {
+        if (!query) return true
+        return (skill.name + ' ' + skill.desc + ' ' + (skill.keywords || []).join(' ')).toLowerCase().includes(query)
+      }
+
+      function render() {
+        const main = document.getElementById('main')
+        main.innerHTML = ''
+        let shown = 0
+        groups.forEach((g, i) => {
+          if (active !== 'all' && active !== g.id) return
+          const items = g.skills.filter(match)
+          if (!items.length) return
+          shown += items.length
+          const section = document.createElement('section')
+          section.className = 'group'
+          section.id = g.id
+          section.style.setProperty('--group-accent', g.accent)
+          const cards = items.map((s) => `
+            <article class="card">
+              <h3>${s.name}</h3>
+              <p>${s.desc}</p>
+              <div class="tags">${(s.keywords || []).map((k) => `<span class="tag">${k}</span>`).join('')}</div>
+            </article>`).join('')
+          section.innerHTML = `
+            <div class="group-head">
+              <span class="group-num">${String(i + 1).padStart(2, '0')}</span>
+              <h2>${g.name}</h2>
+              <span class="sub">${g.subtitle}</span>
+              <span class="count">${items.length} 个</span>
+            </div>
+            <div class="grid">${cards}</div>`
+          main.appendChild(section)
+        })
+        if (!shown) main.innerHTML = '<p class="empty">没有匹配的 skill，换个关键词试试。</p>'
+      }
+
+      render()
+    </script>
+  </body>
+</html>
