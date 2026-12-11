@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Agent Skills · 技能目录</title>
-    <meta name="description" content="按类型分组整理的 AI 编程助手 skill 目录：Apifox、AI CLI、记忆管理、Office 文档与系统工具。" />
+    <meta name="description" content="门户与独立站开发、部署、排障过程中实际用到的 skill 与 MCP 工具目录。" />
     <style>
       :root {
         --bg: #0b0d12;
@@ -101,11 +101,11 @@
   <body>
     <header>
       <div class="wrap">
-        <div class="kicker"><span>Skill Catalog</span><span class="rule"></span><span id="updated"></span></div>
-        <h1>把能力，<em>沉淀成 skill</em></h1>
-        <p class="lede">编程过程中可用到的全部 skill，按类型分组整理。每个 skill 是一份可复用的任务指令，在合适的场景被自动加载，让 agent 用统一、可靠的方式做事。</p>
+        <div class="kicker"><span>Skill &amp; MCP Catalog</span><span class="rule"></span><span id="updated"></span></div>
+        <h1>把能力，<em>沉淀成工具</em></h1>
+        <p class="lede">门户与独立站（hub / ai / embodied / astock / aigc）开发、部署、排障过程中实际用到的 skill 与 MCP 工具，按类型分组。skill 是可复用的任务指令，MCP 是 agent 调用外部能力的标准化接口。</p>
         <div class="stats">
-          <div class="stat"><b id="stat-skills">—</b><span>Skills</span></div>
+          <div class="stat"><b id="stat-skills">—</b><span>条目</span></div>
           <div class="stat"><b id="stat-groups">—</b><span>类别</span></div>
           <div class="stat"><b>DSH</b><span>来源</span></div>
         </div>
@@ -154,7 +154,7 @@
       const search = document.createElement('input')
       search.className = 'search'
       search.type = 'search'
-      search.placeholder = '搜索 skill 名称、用途或关键词…'
+      search.placeholder = '搜索 skill / MCP 工具名称、用途或关键词…'
       search.oninput = (e) => { query = e.target.value.trim().toLowerCase(); render() }
       filters.appendChild(search)
 
@@ -198,7 +198,7 @@
             <div class="grid">${cards}</div>`
           main.appendChild(section)
         })
-        if (!shown) main.innerHTML = '<p class="empty">没有匹配的 skill，换个关键词试试。</p>'
+        if (!shown) main.innerHTML = '<p class="empty">没有匹配的 skill 或 MCP 工具，换个关键词试试。</p>'
       }
 
       render()
